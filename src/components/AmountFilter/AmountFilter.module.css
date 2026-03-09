@@ -1,0 +1,19 @@
+.filterSection {
+  margin-top: 24px;
+}
+
+.filterLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.filterInput {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  background: #ffffff;
+}

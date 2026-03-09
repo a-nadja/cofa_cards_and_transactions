@@ -1,16 +1,20 @@
 import { CardsSection } from "./components/CardsSection/CardsSection";
 import { useCards } from "./components/CardsSection/hooks/useCards";
 import { useCardsTransactionsQueryState } from "./hooks/useCardsTransactionsQueryState";
+import { AmountFilter } from "./components/AmountFilter/AmountFilter";
 import styles from "./App.module.css";
 
 const App = () => {
   const { cards, isLoading, error } = useCards();
   const {
     selectedCardId,
+    amountFilter,
     handleSelectCard: handleSelectCardQueryState,
+    handleAmountFilterChange,
   } = useCardsTransactionsQueryState();
   const handleSelectCard = (cardId: string) => {
-    handleSelectCardQueryState(cardId);
+    const isSwitchingBetweenSelectedCards = selectedCardId !== null && cardId !== selectedCardId;
+    handleSelectCardQueryState(cardId, { resetAmount: isSwitchingBetweenSelectedCards });
   };
 
   return (
@@ -24,6 +28,8 @@ const App = () => {
         selectedCardId={selectedCardId}
         onSelectCard={handleSelectCard}
       />
+
+      <AmountFilter value={amountFilter} onChange={handleAmountFilterChange} />
     </main>
   );
 };
