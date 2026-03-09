@@ -1,4 +1,5 @@
 import type { Card } from "../../../../types/types";
+import { getCardAccentStyle } from "../../../../utils/getCardAccent";
 import styles from "./CardSelector.module.css";
 
 type CardSelectorProps = {
@@ -27,7 +28,7 @@ export const CardSelector = ({ cards, selectedCardId, onSelectCard }: CardSelect
               checked={isSelected}
               onChange={() => onSelectCard(card.id)}
             />
-            <label className={tileClassName} htmlFor={inputId}>
+            <label className={tileClassName} htmlFor={inputId} style={getCardAccentStyle(card.id)}>
               <span className={styles.cardTitle}>{card.description}</span>
               <span className={styles.cardSubtitle}>{card.id}</span>
             </label>

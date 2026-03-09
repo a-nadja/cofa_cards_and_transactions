@@ -26,7 +26,8 @@
 }
 
 .cardTileSelected {
-  background: #a79999;
+  background: var(--card-accent-bg);
+  border-color: var(--card-accent-bg);
 }
 
 .cardTitle {

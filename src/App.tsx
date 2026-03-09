@@ -2,6 +2,7 @@ import { CardsSection } from "./components/CardsSection/CardsSection";
 import { useCards } from "./components/CardsSection/hooks/useCards";
 import { useCardsTransactionsQueryState } from "./hooks/useCardsTransactionsQueryState";
 import { AmountFilter } from "./components/AmountFilter/AmountFilter";
+import { TransactionsSection } from "./components/TransactionsSection/TransactionsSection";
 import styles from "./App.module.css";
 
 const App = () => {
@@ -30,6 +31,12 @@ const App = () => {
       />
 
       <AmountFilter value={amountFilter} onChange={handleAmountFilterChange} />
+
+      {!selectedCardId ? (
+        <p>Select a card to see transactions.</p>
+      ) : (
+        <TransactionsSection activeCardId={selectedCardId} amountFilter={amountFilter} />
+      )}
     </main>
   );
 };
