@@ -1,0 +1,11 @@
+.app {
+  max-width: 760px;
+  margin: 64px auto;
+  padding: 0 16px 32px;
+  color: #2f2f2f;
+}
+
+.screenTitle {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+}
